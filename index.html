@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鉄球ドッキリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI オーバーレイ -->
+        <div id="ui-overlay">
+            <div id="score-display">
+                <div class="score-label">スコア</div>
+                <div class="score-value">0</div>
+            </div>
+            
+            <div id="stage-display">ステージ 1: 路上</div>
+            
+            <!-- リスタートボタン -->
+            <button id="reset-button">🔄 リスタート</button>
+            
+            <!-- 鉄球位置調整コントロール -->
+            <div id="ball-controls">
+                <div class="control-title">鉄球位置調整</div>
+                <div class="control-group">
+                    <label>左右: <span id="ball-x-value">-10</span></label>
+                    <input type="range" id="ball-x" min="-20" max="20" value="-10" step="0.5">
+                </div>
+                <div class="control-group">
+                    <label>高さ: <span id="ball-y-value">5</span></label>
+                    <input type="range" id="ball-y" min="2" max="15" value="5" step="0.5">
+                </div>
+                <div class="control-group">
+                    <label>前後: <span id="ball-z-value">5</span></label>
+                    <input type="range" id="ball-z" min="-10" max="20" value="5" step="0.5">
+                </div>
+            </div>
+            
+            <!-- チャージゲージ -->
+            <div id="charge-container" style="display: none;">
+                <div class="charge-label">パワー</div>
+                <div id="charge-meter">
+                    <div id="charge-fill"></div>
+                    <div id="charge-indicator"></div>
+                </div>
+                <div id="perfect-text" style="display: none;">PERFECT!</div>
+            </div>
+            
+            <!-- スタート画面 -->
+            <div id="start-screen">
+                <h1>🏗️ 鉄球ドッキリ 🏗️</h1>
+                <p>クリックでチャージ、離してリリース!</p>
+                <button id="start-button">ゲーム開始</button>
+            </div>
+            
+            <!-- ゲームオーバー画面 -->
+            <div id="gameover-screen" style="display: none;">
+                <h2>ステージクリア!</h2>
+                <div class="final-score">スコア: <span id="final-score-value">0</span></div>
+                <button id="next-stage-button">次のステージ</button>
+                <button id="restart-button">最初から</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Three.js と Cannon.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cannon@0.6.2/build/cannon.min.js"></script>
+    
+    <!-- メインゲームスクリプト -->
+    <script src="game.js"></script>
+</body>
+</html>
